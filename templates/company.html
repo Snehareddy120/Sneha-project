@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    
+<title>Company Review Analyzer</title>
+
+<!-- Bootstrap -->
+<head>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    </head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<div class="container">
+
+<a class="navbar-brand" href="/">AI Skincare</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navmenu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="/">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/customer">Customer</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/company">Company</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/skin">Skin Analysis</a>
+</li>
+
+</ul>
+
+</div>
+</div>
+</nav>
+
+<!-- Content -->
+<div class="container mt-5">
+
+<div class="card shadow p-4">
+
+<h2 class="text-center mb-4">Company Batch Review Analyzer</h2>
+
+<form action="/batch_predict" method="post" enctype="multipart/form-data">
+
+<input class="form-control" type="file" name="file">
+
+<br>
+
+<button class="btn btn-primary w-100" type="submit">Analyze Reviews</button>
+
+</form>
+
+</div>
+
+{% if results %}
+
+<div class="card mt-4 p-4 shadow">
+
+<table class="table table-striped">
+
+<tr>
+<th>Review</th>
+<th>Sentiment</th>
+</tr>
+
+{% for row in results %}
+
+<tr>
+<td>{{row[0]}}</td>
+<td>{{row[1]}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center p-3 mt-5">
+<p>© 2026 AI Skincare Sentiment Project</p>
+</footer>
+
+</body>
+
+</html>
+<table class="table table-striped"></table>
