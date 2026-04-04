@@ -1,93 +1,71 @@
-<!DOCTYPE html>
-<html>
-<head><!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-        
-        <a class="navbar-brand" href="/">AI Skincare</a>
-        
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
-        <span class="navbar-toggler-icon"></span>
-        </button>
-        
-        <div class="collapse navbar-collapse" id="navmenu">
-        
-        <ul class="navbar-nav ms-auto">
-        
-        <li class="nav-item">
-        <a class="nav-link" href="/">Home</a>
-        </li>
-        
-        <li class="nav-item">
-        <a class="nav-link" href="/customer">Customer</a>
-        </li>
-        
-        <li class="nav-item">
-        <a class="nav-link" href="/company">Company</a>
-        </li>
-        
-        <li class="nav-item">
-        <a class="nav-link" href="/skin">Skin Analysis</a>
-        </li>
-        
-        </ul>
-        
-        </div>
-        </div>
-        </nav>
-<body>
+<div class="container mt-4">
 
-<h2>Skin Type Based Product Recommendation</h2>
+<!-- CAMERA SECTION -->
+<h3>📸 Camera Skin Detection</h3>
 
-<form action="/recommend" method="post">
-
-Select Your Skin Type
+<video id="video" width="300" height="200" autoplay class="border"></video>
 
 <br><br>
 
-<select name="skin">
+<button onclick="capture()" class="btn btn-warning">Capture</button>
 
+<form method="POST" action="capture">
+    <input type="hidden" name="image" id="imageInput">
+    <br><br>
+    <button type="submit" class="btn btn-success">Analyze Skin</button>
+</form>
+
+<canvas id="canvas" width="300" height="200" style="display:none;"></canvas>
+
+{% if skin %}
+<h4>Detected Skin Type: {{ skin }}</h4>
+<h5>Recommended Product: {{ product }}</h5>
+{% endif %}
+
+<hr>
+
+<!-- MANUAL SECTION -->
+<h3>🧴 Manual Skin Type Selection</h3>
+
+<form action="/recommend" method="post">
+
+<select name="skin" class="form-select w-50">
 <option value="Oily">Oily</option>
 <option value="Dry">Dry</option>
 <option value="Sensitive">Sensitive</option>
 <option value="Combination">Combination</option>
-
 </select>
 
-<br><br>
+<br>
 
-<button type="submit">Get Recommendation</button>
+<button type="submit" class="btn btn-primary">Get Recommendation</button>
 
 </form>
 
-
 {% if products %}
-
-<h3>Recommended Products for {{skin_type}} Skin</h3>
-
+<h4>Recommended Products for {{skin_type}}</h4>
 <ul>
-
 {% for p in products %}
-
 <li>{{p}}</li>
-
 {% endfor %}
-
 </ul>
-
 {% endif %}
 
-</body>
+</div>
 
-</html>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<footer class="bg-dark text-white text-center p-3 mt-5">
+<script>
+const video = document.getElementById('video');
 
-    <p>© 2026 AI Skincare Sentiment Project</p>
-    
-    </footer>
-    
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => video.srcObject = stream);
+
+function capture() {
+    const canvas = document.getElementById('canvas');
+    const context = canvas.getContext('2d');
+
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    const imageData = canvas.toDataURL('image/png');
+    document.getElementById('imageInput').value = imageData;
+}
+</script>
