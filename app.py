@@ -134,7 +134,7 @@ def capture():
 
     return render_template("skin.html",
                            skin=skin,
-                           product=product)p
+                           product=product)
 
 
 # =========================
