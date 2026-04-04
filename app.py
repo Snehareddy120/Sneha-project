@@ -122,10 +122,10 @@ def capture():
 
     if not data or ',' not in data:
         return render_template("skin.html",
-                               skin="No Image",
-                               product="Click Capture first")
+                               error="Please capture image first")
 
     encoded_data = data.split(',')[1]
+
     nparr = np.frombuffer(base64.b64decode(encoded_data), np.uint8)
     img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
 
@@ -134,7 +134,7 @@ def capture():
 
     return render_template("skin.html",
                            skin=skin,
-                           product=product)
+                           product=product)p
 
 
 # =========================

@@ -3,16 +3,23 @@
 <!-- CAMERA SECTION -->
 <h3>📸 Camera Skin Detection</h3>
 
-<video id="video" width="300" height="200" autoplay class="border"></video>
+<!-- Camera -->
+<video id="video" width="300" height="200" autoplay></video>
+
+<!-- Captured Image -->
+<img id="capturedImage" width="300" height="200" style="display:none; border:2px solid green;">
 
 <br><br>
 
 <button onclick="capture()" class="btn btn-warning">Capture</button>
 
-<form method="POST" action="capture">
+<form method="POST" action="/capture">
     <input type="hidden" name="image" id="imageInput">
+
     <br><br>
-    <button type="submit" class="btn btn-success">Analyze Skin</button>
+    <button id="analyzeBtn" type="submit" class="btn btn-success" disabled>
+        Analyze Skin
+    </button>
 </form>
 
 <canvas id="canvas" width="300" height="200" style="display:none;"></canvas>
@@ -21,8 +28,6 @@
 <h4>Detected Skin Type: {{ skin }}</h4>
 <h5>Recommended Product: {{ product }}</h5>
 {% endif %}
-
-<hr>
 
 <!-- MANUAL SECTION -->
 <h3>🧴 Manual Skin Type Selection</h3>
@@ -54,18 +59,32 @@
 </div>
 
 <script>
-const video = document.getElementById('video');
-
-navigator.mediaDevices.getUserMedia({ video: true })
-.then(stream => video.srcObject = stream);
-
-function capture() {
-    const canvas = document.getElementById('canvas');
-    const context = canvas.getContext('2d');
-
-    context.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-    const imageData = canvas.toDataURL('image/png');
-    document.getElementById('imageInput').value = imageData;
-}
-</script>
+    const video = document.getElementById('video');
+    
+    navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => video.srcObject = stream);
+    
+    function capture() {
+    
+        const canvas = document.getElementById('canvas');
+        const context = canvas.getContext('2d');
+    
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    
+        const imageData = canvas.toDataURL('image/png');
+    
+        // set hidden input
+        document.getElementById('imageInput').value = imageData;
+    
+        // hide video
+        video.style.display = "none";
+    
+        // show captured image in SAME place
+        const img = document.getElementById('capturedImage');
+        img.src = imageData;
+        img.style.display = "block";
+    
+        // enable analyze
+        document.getElementById('analyzeBtn').disabled = false;
+    }
+    </script>
